@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-10 col-xl-8">
+    <div class="card shadow-sm">
+      <div class="card-body p-4 p-md-5">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h3 class="mb-0">Your Result</h3>
+          <a class="btn btn-sm btn-outline-light" href="{{ url_for('start_quiz') }}">Restart Quiz</a>
+        </div>
+        <p class="lead">Score: <span class="fw-bold">{{ score }} / {{ total }}</span></p>
+
+        <hr class="border-secondary">
+
+        <h5 class="mb-3">Answer Review</h5>
+        <div class="list-group">
+          {% for item in details %}
+            <div class="list-group-item {% if item.is_correct %}correct{% else %}incorrect{% endif %}" style="background:#0f172a; color:#e2e8f0; border-color:#1f2937;">
+              <div class="d-flex justify-content-between align-items-start">
+                <div class="me-3">
+                  <div class="fw-semibold">Q{{ loop.index }}. {{ item.question }}</div>
+                  <div class="small text-secondary mt-2">
+                    {% if item.user_index is not none %}
+                      Your answer: <span class="{% if item.is_correct %}text-success{% else %}text-danger{% endif %}">{{ item.options[item.user_index] }}</span>
+                    {% else %}
+                      Your answer: <span class="text-warning">Not answered</span>
+                    {% endif %}
+                    <span class="ms-3">Correct answer: <span class="text-success">{{ item.options[item.correct_index] }}</span></span>
+                  </div>
+                </div>
+                {% if item.is_correct %}
+                  <span class="badge text-bg-success">Correct</span>
+                {% else %}
+                  <span class="badge text-bg-danger">Incorrect</span>
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

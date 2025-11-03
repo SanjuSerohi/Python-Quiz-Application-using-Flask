@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-10 col-xl-8">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <span class="badge text-bg-secondary">Question {{ question_index + 1 }} of {{ total_questions }}</span>
+      <div class="progress flex-grow-1 mx-3" style="height: 8px; background:#0b1220;">
+        <div class="progress-bar" role="progressbar" style="width: {{ ((question_index + 1) / total_questions) * 100 }}%; background:#22c55e;"></div>
+      </div>
+      <a class="btn btn-sm btn-outline-light" href="{{ url_for('start_quiz') }}">Restart</a>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-body p-4 p-md-5">
+        <form method="post" action="{{ url_for('quiz', q=question_index) }}">
+          <h4 class="mb-4 text-light">{{ question }}</h4>
+
+          <div class="list-group mb-4">
+            {% for option in options %}
+              {% set idx = loop.index0 %}
+              <label class="list-group-item d-flex gap-3 align-items-center option" style="background:#0f172a; color:#e2e8f0; border-color:#1f2937;">
+                <input class="form-check-input mt-0" type="radio" name="option" value="{{ idx }}" {% if saved_answer is not none and saved_answer == idx %}checked{% endif %}>
+                <div class="fw-semibold">{{ option }}</div>
+              </label>
+            {% endfor %}
+          </div>
+
+          <div class="d-flex justify-content-between">
+            <button name="action" value="prev" class="btn btn-outline-light" {% if question_index == 0 %}disabled{% endif %}>Previous</button>
+            <div>
+              {% if question_index < total_questions - 1 %}
+                <button name="action" value="next" class="btn btn-primary">Next</button>
+              {% else %}
+                <button name="action" value="submit" class="btn btn-success">Submit</button>
+              {% endif %}
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

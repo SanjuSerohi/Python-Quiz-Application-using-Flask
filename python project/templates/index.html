@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-sm pulse">
+      <div class="card-body p-4 p-md-5 text-center">
+        <h1 class="mb-3 text-white">Welcome to the Python Quiz</h1>
+        <p class="mb-4 text-secondary">Test your Python knowledge with {{ num_questions }} quick multiple-choice questions.</p>
+        <a href="{{ url_for('start_quiz') }}" class="btn btn-primary btn-lg">Start Quiz</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
